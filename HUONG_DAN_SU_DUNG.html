@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F25C78">
+  <title>Hướng dẫn sử dụng — Minh's Bright Cat &amp; English Desk</title>
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Manrope:wght@400;600;700;800&family=Prata&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFDF9; --surface: #FFFFFF; --border: #E8E1EE; --ink: #162B49; --ink-soft: #485C75;
+      --coral: #F25C78; --coral-dark: #D9385A; --amber: #F5B72F; --mint: #1FB58D; --mint-dark: #0F7E62;
+      --blue: #1D5FD6; --purple: #7C3AED;
+      --card-blue: #E4F4FF; --card-purple: #F0E9FF; --card-butter: #FFF6D6; --card-mint: #E1F8F0; --card-pink: #FFE7ED;
+      --kw-collo-fg: #1D5FD6; --kw-collo-bg: #EAF3FF;
+      --kw-idiom-fg: #7C3AED; --kw-idiom-bg: #F3ECFF;
+      --kw-trap-fg: #D9385A; --kw-trap-line: #F5B72F;
+      --kw-key-fg: #0F7E62; --kw-key-bg: #FFF6D6;
+    }
+    [data-theme="dark"] {
+      --bg: #122036; --surface: #1B2D4A; --border: #2F466B; --ink: #F6F4EF; --ink-soft: #C7D6EA;
+      --card-blue: #1E3A5F; --card-purple: #2E2854; --card-butter: #3A3420; --card-mint: #163E38; --card-pink: #442535;
+      --kw-collo-fg: #93C5FD; --kw-collo-bg: rgba(59,130,246,0.24);
+      --kw-idiom-fg: #D8B4FE; --kw-idiom-bg: rgba(168,85,247,0.24);
+      --kw-trap-fg: #FF94AA; --kw-trap-line: #FFD166;
+      --kw-key-fg: #6EE7B7; --kw-key-bg: rgba(255,209,102,0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Manrope', 'Segoe UI', sans-serif; line-height: 1.75;
+    }
+    .leaves { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .leaf { position: absolute; top: -40px; width: 22px; height: 22px; opacity: 0.72; animation: fall linear infinite; }
+    @keyframes fall {
+      0% { transform: translate3d(0,-10vh,0) rotate(0deg); }
+      50% { transform: translate3d(-10px,50vh,0) rotate(140deg); }
+      100% { transform: translate3d(10px,112vh,0) rotate(300deg); }
+    }
+    .wrap {
+      position: relative; z-index: 5; max-width: 860px; margin: 0 auto;
+      padding: calc(20px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      background: var(--card-butter); border: 2px solid rgba(245,183,47,0.5);
+      border-radius: 24px; padding: 26px 22px; text-align: center;
+      box-shadow: 0 10px 28px rgba(22,43,73,0.06); margin-bottom: 18px;
+    }
+    h1 { font-family: 'Prata', Georgia, serif; font-size: clamp(1.45rem, 3vw, 2rem); margin: 8px 0 8px; line-height: 1.3; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 22px;
+      border-radius: 14px; border: 2px solid transparent; font-weight: 800; font-size: 0.96rem;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--coral); color: #FFFFFF; box-shadow: 0 6px 16px rgba(242,92,120,0.28); }
+    .btn-soft { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .g-card {
+      display: flex; gap: 16px; align-items: flex-start; border-radius: 20px; padding: 20px;
+      margin-bottom: 14px; border: 1.8px solid var(--border);
+      box-shadow: 0 8px 22px rgba(22,43,73,0.05);
+    }
+    .g-blue { background: var(--card-blue); } .g-mint { background: var(--card-mint); }
+    .g-purple { background: var(--card-purple); } .g-butter { background: var(--card-butter); }
+    .g-pink { background: var(--card-pink); }
+    .g-num {
+      width: 44px; height: 44px; border-radius: 14px; background: var(--ink); color: var(--bg);
+      font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 8px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .kw-collo { color: var(--kw-collo-fg); background: var(--kw-collo-bg); font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+    .kw-idiom { color: var(--kw-idiom-fg); background: var(--kw-idiom-bg); font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+    .kw-trap { color: var(--kw-trap-fg); font-weight: 800; text-decoration: underline; text-decoration-color: var(--kw-trap-line); text-decoration-thickness: 2.5px; text-underline-offset: 3px; }
+    .kw-key { color: var(--kw-key-fg); background: var(--kw-key-bg); font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+    .legend-row {
+      display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+      background: var(--surface); border: 1.2px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; margin-top: 8px;
+    }
+    .footer-wish {
+      margin-top: 22px; padding: 18px 20px; text-align: center; border-radius: 18px;
+      background: linear-gradient(135deg, var(--card-pink), var(--card-butter), var(--card-mint));
+      border: 2px solid var(--border); font-weight: 800; font-size: 1rem;
+    }
+    .guide-banner-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto 10px; }
+    @media (max-width: 640px) { .g-card { flex-direction: column; gap: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .leaves { display: none; } }
+    @media print {
+      .leaves, .actions { display: none !important; }
+      body { background: #FFFFFF !important; color: #162B49 !important; }
+      .g-card { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="guideLeaves" class="leaves" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div id="guideBannerSlot"></div>
+      <h1 id="guideTitle">Hướng dẫn sử dụng siêu ngắn gọn (1 phút hiểu ngay)</h1>
+      <p id="guideSubtitle" style="color:var(--ink-soft);max-width:640px;margin:0 auto;"></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">← Quay lại App học ngay</a>
+        <button class="btn btn-soft" onclick="window.print()">🖨️ In hướng dẫn PDF</button>
+        <button class="btn btn-soft" id="themeBtn">🌙 Sáng / Tối</button>
+      </div>
+    </section>
+
+    <div id="guideCardsSlot"></div>
+
+    <footer class="footer-wish" id="guideFooter">Chúc bé Ngọc Minh học giỏi, ngoan ngoãn - Ms Ngân 0902652225</footer>
+  </main>
+
+  <script src="data/assets_svg.js"></script>
+  <script src="data/guide_content.js"></script>
+  <script>
+    (function () {
+      const g = window.MINH_GUIDE;
+      document.getElementById('guideBannerSlot').innerHTML = window.MINH_SVG.renderGuideCatBanner();
+      document.getElementById('guideTitle').textContent = g.title;
+      document.getElementById('guideSubtitle').textContent = g.subtitle;
+      document.getElementById('guideFooter').textContent = g.footerMessage;
+
+      document.getElementById('guideCardsSlot').innerHTML = g.cards.map((c) => `
+        <section class="g-card g-${c.color}">
+          <div class="g-num">${c.num}</div>
+          <div style="flex:1;min-width:0;">
+            <h2>${c.icon} ${c.title}</h2>
+            ${c.isLegend
+              ? c.legend.map((l) => `<div class="legend-row"><span class="${l.cls}" style="white-space:nowrap;">${l.sample}</span><span>${l.desc}</span></div>`).join('')
+              : `<ul>${c.items.map((it) => `<li>${it}</li>`).join('')}</ul>`}
+          </div>
+        </section>`).join('');
+
+      const leaves = document.getElementById('guideLeaves');
+      const svgs = window.MINH_SVG.LEAF_SVGS;
+      const pos = [['1.5%', '16s', '0s'], ['94.5%', '18s', '-5s'], ['3.8%', '20s', '-10s'], ['92%', '17s', '-12s'], ['2.2%', '19s', '-3s'], ['95.5%', '21s', '-8s']];
+      leaves.innerHTML = pos.map((p, i) => `<div class="leaf" style="left:${p[0]};animation-duration:${p[1]};animation-delay:${p[2]};">${svgs[i % svgs.length]}</div>`).join('');
+
+      document.getElementById('themeBtn').onclick = () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+      };
+    })();
+  </script>
+</body>
+</html>
