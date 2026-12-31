@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-font-pair="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F25C78">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Minh English">
+  <title>Minh's Bright Cat &amp; English Desk — Vườn Cụm Từ &amp; Thành Ngữ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Inter:wght@600;700;800&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pháo hoa pastel & lá rơi nhẹ (pointer-events: none) -->
+  <canvas id="fwCanvas" aria-hidden="true"></canvas>
+  <div id="leavesLayer" class="falling-leaves-layer" aria-hidden="true"></div>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <!-- Thanh điều hướng trái (PC & Tablet collapsible) -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand-box">
+        <div class="brand-logo" id="brandCatMini" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">Minh's Bright Cat</div>
+          <div class="brand-sub">English Desk • Lớp 9</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="home"><span class="ico">🏠</span><span>Bàn học hôm nay</span></button>
+        <button class="nav-btn" data-view="blindbox"><span class="ico">🎁</span><span>Hộp mù 5 phút</span></button>
+        <button class="nav-btn" data-view="topics"><span class="ico">📚</span><span>Phần I &amp; 46 Chủ đề</span></button>
+        <button class="nav-btn" data-view="games"><span class="ico">🎮</span><span>Chơi vui &amp; Ôn tập</span></button>
+        <button class="nav-btn" data-view="study"><span class="ico">⏱️</span><span>Pomodoro &amp; Nhật ký</span></button>
+        <button class="nav-btn" data-view="mycorner"><span class="ico">🐱</span><span>Góc của Minh</span></button>
+        <button class="nav-btn" data-view="guide"><span class="ico">📘</span><span>Hướng dẫn nhanh</span></button>
+      </nav>
+
+      <div class="sidebar-stats" id="sidebarStats"></div>
+
+      <div class="sidebar-wish">Chúc bé Ngọc Minh học giỏi, ngoan ngoãn - Ms Ngân 0902652225</div>
+    </aside>
+
+    <!-- Cột nội dung chính -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle" aria-label="Mở menu">☰</button>
+          <span class="stat-pill streak num" id="pillStreak" title="Chuỗi ngày giữ lửa">🔥 0 ngày</span>
+          <span class="stat-pill coins num" id="pillCoins" title="Xu thưởng trang trí bàn học">🪙 0</span>
+          <span class="stat-pill fish num" id="pillFish" title="Bánh cá cho Bé Mèo">🐟 0</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btnInstallApp" class="tool-btn" style="display:none;background:var(--mint);color:#FFFFFF;border-color:var(--mint);" title="Cài thành ứng dụng trên màn hình chính">📲 <span class="tool-label-hide-sm">Cài App</span></button>
+          <button id="btnGuideQuick" class="tool-btn guide-pill" title="Xem hướng dẫn 1 phút">📘 <span class="tool-label-hide-sm">Hướng dẫn</span></button>
+          <button id="btnLeaves" class="tool-btn is-on" title="Bật/tắt lá rơi">🍃</button>
+          <button id="btnSound" class="tool-btn is-on" title="Bật/tắt pháo hoa &amp; âm thanh">🎆</button>
+          <button id="btnAccent" class="tool-btn" title="Đổi giọng đọc US / UK">US</button>
+          <button id="btnFontDown" class="tool-btn" title="Giảm cỡ chữ">A-</button>
+          <button id="btnFontUp" class="tool-btn" title="Tăng cỡ chữ">A+</button>
+          <button id="btnFontPair" class="tool-btn" title="Đổi cặp phông chữ">Aa</button>
+          <button id="btnTheme" class="tool-btn" title="Đổi Sáng / Tối">🌙</button>
+          <button id="btnPrint" class="tool-btn no-print" title="In / Lưu PDF">🖨️</button>
+        </div>
+      </header>
+
+      <main id="appMain" class="app-main" tabindex="-1"></main>
+
+      <div style="padding: 0 24px 28px; max-width: 1120px; width: 100%; margin: 0 auto;">
+        <footer class="app-footer">Chúc bé Ngọc Minh học giỏi, ngoan ngoãn - Ms Ngân 0902652225</footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng dưới đáy cho Điện thoại iPhone / Android -->
+  <nav class="bottom-nav" aria-label="Điều hướng nhanh trên điện thoại">
+    <button class="bnav-btn active" data-view="home"><span class="ico">🏠</span><span>Trang chủ</span></button>
+    <button class="bnav-btn" data-view="blindbox"><span class="ico">🎁</span><span>Hộp mù</span></button>
+    <button class="bnav-btn" data-view="topics"><span class="ico">📚</span><span>46 Chủ đề</span></button>
+    <button class="bnav-btn" data-view="games"><span class="ico">🎮</span><span>Chơi vui</span></button>
+    <button class="bnav-btn" data-view="guide"><span class="ico">📘</span><span>Hướng dẫn</span></button>
+  </nav>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <!-- Nạp dữ liệu Offline qua thẻ script (KHÔNG dùng fetch JSON cục bộ) -->
+  <script src="data/assets_svg.js"></script>
+  <script src="data/topics_index.js"></script>
+  <script src="data/part1_intro.js"></script>
+  <script src="data/pack_daily.js"></script>
+  <script src="data/pack_school_exam.js"></script>
+  <script src="data/pack_society_culture.js"></script>
+  <script src="data/pack_advanced.js"></script>
+  <script src="data/desk_shop.js"></script>
+  <script src="data/guide_content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
