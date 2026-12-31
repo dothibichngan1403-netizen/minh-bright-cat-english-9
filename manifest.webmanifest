@@ -1,0 +1,33 @@
+{
+  "name": "Minh's Bright Cat & English Desk",
+  "short_name": "Minh English",
+  "description": "Vườn Cụm Từ & Thành Ngữ 46 Chủ Đề cùng Bé Mèo Mochi dành riêng cho Bùi Ngọc Minh (Lớp 9).",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFDF9",
+  "theme_color": "#F25C78",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
